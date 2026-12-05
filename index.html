@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Photo Pro Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: app-brand yellow framing brackets on a calm paper page; one narrow reading column. */
+:root{--bg:#f6f5f1;--panel:#ffffff;--ink:#16161a;--muted:#5d5c58;--line:#e1dfd8;--accent:#e0b400;--accent-ink:#5c4700;--display:"Archivo",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111113;--panel:#1a1a1d;--ink:#ecebe6;--muted:#a4a29b;--line:#2c2c30;--accent:#facc15;--accent-ink:#facc15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111113;--panel:#1a1a1d;--ink:#ecebe6;--muted:#a4a29b;--line:#2c2c30;--accent:#facc15;--accent-ink:#facc15;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+.wrap{max-width:680px;margin:0 auto;padding:40px 20px 64px;display:grid;gap:40px}
+h1,h2{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:24px;font-weight:800}
+h3{font-size:16px;font-weight:600;margin:0 0 4px}
+p{margin:0}
+a{color:var(--accent-ink);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.hero{display:flex;gap:18px;align-items:center}
+.mark{flex:none;width:64px;height:64px;border-radius:15px;background:#0c0c0c;display:grid;place-items:center}
+.hero h1{font-size:34px;font-weight:800}
+.hero p{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:500}
+</style>
+<header style="display:grid;gap:18px">
+  <div class="hero">
+    <div class="mark" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 1024 1024"><g stroke="#facc15" stroke-width="44" fill="none"><path d="M150 320V150h170M704 150h170v170M150 704v170h170M874 704v170H704"/></g><g fill="#f0f0f0"><rect x="245" y="500" width="534" height="140" rx="48"/><path d="M355 505 430 405h180l80 100z"/></g><g fill="#0c0c0c"><circle cx="365" cy="643" r="68"/><circle cx="660" cy="643" r="68"/></g><g fill="#f0f0f0"><circle cx="365" cy="643" r="46"/><circle cx="660" cy="643" r="46"/></g></svg>
+    </div>
+    <div>
+      <h1>Car Photo Pro</h1>
+      <p>Support and privacy for the iPhone car listing camera</p>
+    </div>
+  </div>
+  <nav aria-label="On this page"><a href="#support">Contact support</a><a href="#faq">Common questions</a><a href="#privacy">Privacy policy</a></nav>
+</header>
+
+<style>
+.contact{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:22px;display:grid;gap:10px}
+.email{font-size:20px;font-weight:600;word-break:break-all}
+.copy{justify-self:start;font:500 14px var(--body);padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.contact small{color:var(--muted);font-size:14px}
+</style>
+<section id="support" style="display:grid;gap:14px">
+  <h2>Contact support</h2>
+  <div class="contact">
+    <p>Questions, problems or ideas for the app? Email us and include your iPhone model and iOS version.</p>
+    <p class="email"><a href="mailto:aceandapex@outlook.com">aceandapex@outlook.com</a></p>
+    <button class="copy" id="copy-email" type="button">Copy email address</button>
+    <small>We usually reply within two working days.</small>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;gap:18px}
+.faq p{color:var(--muted)}
+</style>
+<section id="faq" style="display:grid;gap:14px">
+  <h2>Common questions</h2>
+  <div class="faq">
+    <div><h3>The camera screen is black</h3><p>Car Photo Pro needs camera access. Go to Settings → Car Photo Pro and turn on Camera. Walkaround videos also need Microphone.</p></div>
+    <div><h3>Where are my photos saved?</h3><p>In the Photos app, in an album named after the vehicle you entered on the home screen. Edited copies go to an album with "Edited" added to the name. Your originals are never changed.</p></div>
+    <div><h3>Why are some photos 12MP and others 48MP?</h3><p>On iPhone 15 Pro, 48MP is only available on the 1x lens. The 0.5x, 2x and 3x lenses take 12MP photos, which is more than listing sites display.</p></div>
+    <div><h3>Can I use Night mode?</h3><p>Apple doesn't let third-party camera apps use Night mode. For very dark interiors, use a tripod with the app, or the built-in Camera app.</p></div>
+    <div><h3>How do I change the default lens or exposure?</h3><p>On the home screen, open Presets &amp; settings. "Reset to guide" returns any mode to the recommended values.</p></div>
+    <div><h3>Does it work on other iPhones?</h3><p>It needs iOS 17 or later and is designed for iPhone 15 Pro. Models without a telephoto lens can't use the 3x option.</p></div>
+  </div>
+</section>
+
+<style>
+.policy{display:grid;gap:16px}
+.policy .eff{color:var(--muted);font-size:14px}
+.policy ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.policy .key{background:var(--panel);border:1px solid var(--line);padding:16px 18px;font-weight:500}
+</style>
+<section id="privacy" class="policy">
+  <h2>Privacy policy</h2>
+  <p class="eff">Effective 5 December 2026</p>
+  <p class="key">Car Photo Pro does not collect, store or share any personal data. Everything you create stays on your iPhone.</p>
+  <div><h3>What the app accesses, and why</h3>
+    <ul>
+      <li><strong>Camera:</strong> to take vehicle photos and videos.</li>
+      <li><strong>Microphone:</strong> to record sound with walkaround videos.</li>
+      <li><strong>Photos:</strong> to save your photos and videos to an album, and to open the photos you choose for editing.</li>
+    </ul>
+    <p style="margin-top:8px">You can change these permissions at any time in Settings → Car Photo Pro.</p>
+  </div>
+  <div><h3>What stays on your device</h3><p>Your photos, videos, vehicle names, shot checklists and app settings are stored only on your iPhone. The app works offline and does not send them to us or to anyone else.</p></div>
+  <div><h3>What we don't do</h3><p>No accounts, no analytics, no advertising, no tracking and no third-party services. We don't sell or share data because we don't have any.</p></div>
+  <div><h3>Children</h3><p>The app collects no data from anyone, including children.</p></div>
+  <div><h3>Changes to this policy</h3><p>If this policy changes, we'll update this page and the effective date above.</p></div>
+  <div><h3>Contact</h3><p>Questions about privacy: <a href="mailto:aceandapex@outlook.com">aceandapex@outlook.com</a></p></div>
+</section>
+
+<footer style="color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px">© 2026 Car Photo Pro</footer>
+</main>
+
+<script>
+document.getElementById('copy-email').addEventListener('click', async function () {
+  var btn = this;
+  try {
+    await navigator.clipboard.writeText('aceandapex@outlook.com');
+    btn.textContent = 'Email address copied';
+  } catch (e) {
+    btn.textContent = 'Copy failed: select the address above';
+  }
+  setTimeout(function () { btn.textContent = 'Copy email address'; }, 2500);
+});
+</script>
+</body>
+</html>
