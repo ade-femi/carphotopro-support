@@ -26,7 +26,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 <body>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--ink);text-decoration:none}
 .brand svg{border-radius:9px}
 .top nav{display:flex;gap:18px;font-weight:500;font-size:15px}
@@ -39,7 +39,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </header>
 
 <style>
-.hero{padding:28px 0 64px;display:grid;gap:28px}
+.hero{padding-block:28px 64px;display:grid;gap:28px}
 .vf{position:relative;padding:clamp(28px,6vw,64px) clamp(24px,6vw,72px);background:var(--panel);border:1px solid var(--line)}
 .vf .c{position:absolute;width:56px;height:56px;border:0 solid var(--accent)}
 .vf .tl{top:14px;left:14px;border-top-width:6px;border-left-width:6px}
@@ -72,7 +72,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </section>
 
 <style>
-.walk{padding:64px 0;border-top:1px solid var(--line);display:grid;gap:28px}
+.walk{padding-block:64px;border-top:1px solid var(--line);display:grid;gap:28px}
 .walk header{display:grid;gap:12px;max-width:620px}
 .walk h2,.presets h2,.edit h2{font-size:clamp(40px,6vw,64px);font-weight:800}
 .walk header p{color:var(--muted)}
@@ -96,7 +96,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </section>
 
 <style>
-.presets{padding:64px 0;border-top:1px solid var(--line);display:grid;gap:28px}
+.presets{padding-block:64px;border-top:1px solid var(--line);display:grid;gap:28px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .pcard{background:var(--panel);border:1px solid var(--line);padding:22px;display:grid;gap:10px;align-content:start}
 .pcard h3{font-size:30px;font-weight:800}
@@ -122,7 +122,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </section>
 
 <style>
-.edit{padding:64px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
+.edit{padding-block:64px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
 .edit .txt{display:grid;gap:14px}
 .edit .txt p{color:var(--muted)}
 .sliders{background:var(--panel);border:1px solid var(--line);padding:20px 22px;display:grid;gap:12px;font-variant-numeric:tabular-nums}
@@ -147,7 +147,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </section>
 
 <style>
-.private{padding:56px 0;border-top:1px solid var(--line);display:grid;gap:10px;max-width:640px}
+.private{padding-block:56px;border-top:1px solid var(--line);display:grid;gap:10px}
+.private p{max-width:640px}
 .private h2{font-size:clamp(34px,5vw,48px);font-weight:800}
 .private p{color:var(--muted)}
 footer.wrap{border-top:1px solid var(--line);padding:24px 20px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
