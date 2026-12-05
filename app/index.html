@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Photo Pro</title>
+<meta name="description" content="The iPhone camera for car listings: preset camera settings, a walk-around shot checklist and one-tap batch editing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Plan: the app's viewfinder brackets frame the headline; concrete-grey page, asphalt ink, caution yellow only on brackets and markers. */
+:root{--bg:#ecebe7;--panel:#f7f6f2;--ink:#17181a;--muted:#5b5c5f;--line:#d3d1ca;--accent:#f2c200;--accent-ink:#6b5300;--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121315;--panel:#1b1c1f;--ink:#eceae4;--muted:#a3a29c;--line:#2e2f33;--accent:#facc15;--accent-ink:#facc15;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121315;--panel:#1b1c1f;--ink:#eceae4;--muted:#a3a29c;--line:#2e2f33;--accent:#facc15;--accent-ink:#facc15;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:.95}
+p{margin:0}
+a{color:var(--accent-ink);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.brand svg{border-radius:9px}
+.top nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+</style>
+<header class="wrap top">
+  <a class="brand" href="#top" id="top"><svg width="36" height="36" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#0c0c0c"/><g stroke="#facc15" stroke-width="44" fill="none"><path d="M150 320V150h170M704 150h170v170M150 704v170h170M874 704v170H704"/></g><g fill="#f0f0f0"><rect x="245" y="500" width="534" height="140" rx="48"/><path d="M355 505 430 405h180l80 100z"/></g><g fill="#0c0c0c"><circle cx="365" cy="643" r="68"/><circle cx="660" cy="643" r="68"/></g><g fill="#f0f0f0"><circle cx="365" cy="643" r="46"/><circle cx="660" cy="643" r="46"/></g></svg>Car Photo Pro</a>
+  <nav aria-label="Main"><a href="#walk">The walk</a><a href="#presets">Presets</a><a href="../">Support</a></nav>
+</header>
+
+<style>
+.hero{padding:28px 0 64px;display:grid;gap:28px}
+.vf{position:relative;padding:clamp(28px,6vw,64px) clamp(24px,6vw,72px);background:var(--panel);border:1px solid var(--line)}
+.vf .c{position:absolute;width:56px;height:56px;border:0 solid var(--accent)}
+.vf .tl{top:14px;left:14px;border-top-width:6px;border-left-width:6px}
+.vf .tr{top:14px;right:14px;border-top-width:6px;border-right-width:6px}
+.vf .bl{bottom:14px;left:14px;border-bottom-width:6px;border-left-width:6px}
+.vf .br{bottom:14px;right:14px;border-bottom-width:6px;border-right-width:6px}
+.hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--muted);letter-spacing:.04em;margin-bottom:22px}
+.hud b{color:var(--ink);font-weight:500}
+.hero h1{font-size:clamp(56px,11vw,128px);font-weight:800}
+.hero h1 span{display:block;color:var(--muted)}
+.lede{max-width:560px;font-size:19px;color:var(--muted);margin-top:24px}
+.level{height:3px;background:var(--accent);width:120px;margin-top:28px;transform-origin:left;animation:lvl 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lvl{from{transform:rotate(-4deg) scaleX(.4)}to{transform:none}}
+.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.cta small{color:var(--muted);font-size:14px}
+</style>
+<section class="wrap hero" aria-labelledby="h1">
+  <div class="vf">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div class="hud" aria-hidden="true"><span>EXTERIOR · <b>2x</b> · 12MP · HEIF</span><span>EV <b>−0.3</b></span><span>SHOT <b>01/14</b> L FRONT ¾</span></div>
+    <h1 id="h1">Listings that<span>stop the scroll</span></h1>
+    <p class="lede">The iPhone camera made for car listings. Every vehicle shot the same professional way: camera already set, shots in walking order, the whole set edited in one tap.</p>
+    <div class="level" aria-hidden="true"></div>
+  </div>
+  <div class="cta">
+    <span class="store" aria-label="Coming soon to the App Store"><svg width="18" height="22" viewBox="0 0 17 21" fill="currentColor" aria-hidden="true"><path d="M14.1 11.1c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2.1-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Coming soon to the App Store</span>
+    <small>For iPhone · iOS 17 or later · Free of ads and subscriptions</small>
+  </div>
+</section>
+
+<style>
+.walk{padding:64px 0;border-top:1px solid var(--line);display:grid;gap:28px}
+.walk header{display:grid;gap:12px;max-width:620px}
+.walk h2,.presets h2,.edit h2{font-size:clamp(40px,6vw,64px);font-weight:800}
+.walk header p{color:var(--muted)}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0;counter-reset:s;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.route li{counter-increment:s;display:flex;gap:14px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line)}
+.route li::before{content:counter(s,decimal-leading-zero);font:500 13px var(--mono);color:var(--accent-ink);min-width:22px}
+.route .cover{font-weight:600}
+.route .cover::after{content:"cover";font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--accent);color:var(--accent-ink);padding:1px 6px;margin-left:auto}
+</style>
+<section class="wrap walk" id="walk" aria-labelledby="walk-h">
+  <header>
+    <h2 id="walk-h">One lap. Fourteen shots. Nothing missed.</h2>
+    <p>Start at the driver's front corner and walk clockwise. Each photo ticks off the shot and moves you to the next, and progress is saved for every vehicle. Then step inside for eleven interior shots, from the VIN label to the rear seats.</p>
+  </header>
+  <ol class="route">
+    <li class="cover">L front three-quarter</li><li>Straight front</li><li>Headlights</li><li>Engine bay</li>
+    <li class="cover">R front three-quarter</li><li>Passenger side</li><li>R rear three-quarter</li><li>Straight rear</li>
+    <li>Taillights</li><li>Trunk</li><li>L rear three-quarter</li><li>Driver side</li>
+    <li>Wheels and tires</li><li>Paint details and imperfections</li>
+  </ol>
+</section>
+
+<style>
+.presets{padding:64px 0;border-top:1px solid var(--line);display:grid;gap:28px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pcard{background:var(--panel);border:1px solid var(--line);padding:22px;display:grid;gap:10px;align-content:start}
+.pcard h3{font-size:30px;font-weight:800}
+.spec{font:500 14px var(--mono);color:var(--ink);border-left:3px solid var(--accent);padding-left:10px}
+.pcard p{color:var(--muted);font-size:16px}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.guides div{display:grid;gap:4px}
+.guides h3{font-size:24px;font-weight:600}
+.guides p{color:var(--muted);font-size:16px}
+</style>
+<section class="wrap presets" id="presets" aria-labelledby="pre-h">
+  <h2 id="pre-h">Open a mode. The camera is ready.</h2>
+  <div class="pgrid">
+    <article class="pcard"><h3>Exterior</h3><p class="spec">2x · −0.3 EV · HEIF</p><p>The 2x lens keeps natural car proportions. Slightly darker exposure protects paint highlights.</p></article>
+    <article class="pcard"><h3>Interior</h3><p class="spec">1x / 0.5x · +0.3 EV</p><p>The whole cabin from the doorway, brightened so dark interiors don't look muddy.</p></article>
+    <article class="pcard"><h3>Walkaround</h3><p class="spec">4K · 30 FPS · stabilized</p><p>Smooth video for one slow lap of the car, with sound.</p></article>
+  </div>
+  <div class="guides">
+    <div><h3>Square cover framing</h3><p>Keeps the whole car inside square search thumbnails, so it isn't cropped before buyers tap.</p></div>
+    <div><h3>Crop-safe brackets</h3><p>Leave room around the car for the 4:3, 3:2 and 16:9 crops listing sites use.</p></div>
+    <div><h3>Distance for each lens</h3><p>About 4 m at 1x, 8 m at 2x and 13 m at 3x for a mid-size car, plus grid and level.</p></div>
+  </div>
+</section>
+
+<style>
+.edit{padding:64px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start}
+.edit .txt{display:grid;gap:14px}
+.edit .txt p{color:var(--muted)}
+.sliders{background:var(--panel);border:1px solid var(--line);padding:20px 22px;display:grid;gap:12px;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:12px;font-size:15px}
+.sl .t{height:3px;background:var(--line);position:relative}
+.sl .t i{position:absolute;top:-6px;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.sl b{font:500 14px var(--mono);text-align:right}
+</style>
+<section class="wrap edit" aria-labelledby="edit-h">
+  <div class="txt">
+    <h2 id="edit-h">Edit the whole set in one tap</h2>
+    <p>Pick the photos, and the same brightness, highlight, shadow and sharpness adjustments go on every one. Press and hold to compare with the original. Save your own defaults, and your originals are always kept.</p>
+    <p>Photos and videos land in an album named after the vehicle, ready to upload.</p>
+  </div>
+  <div class="sliders" aria-label="Default editing values">
+    <div class="sl"><span>Exposure</span><span class="t"><i style="left:53%"></i></span><b>+10</b></div>
+    <div class="sl"><span>Highlights</span><span class="t"><i style="left:33%"></i></span><b>−30</b></div>
+    <div class="sl"><span>Shadows</span><span class="t"><i style="left:60%"></i></span><b>+25</b></div>
+    <div class="sl"><span>Brilliance</span><span class="t"><i style="left:56%"></i></span><b>+15</b></div>
+    <div class="sl"><span>Sharpness</span><span class="t"><i style="left:53%"></i></span><b>+10</b></div>
+  </div>
+</section>
+
+<style>
+.private{padding:56px 0;border-top:1px solid var(--line);display:grid;gap:10px;max-width:640px}
+.private h2{font-size:clamp(34px,5vw,48px);font-weight:800}
+.private p{color:var(--muted)}
+footer.wrap{border-top:1px solid var(--line);padding:24px 20px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer nav{display:flex;gap:18px}
+</style>
+<section class="wrap private" aria-labelledby="priv-h">
+  <h2 id="priv-h">Your photos stay on your iPhone</h2>
+  <p>Works offline. No account, no subscription, no ads and no tracking. Car Photo Pro collects no data. Read the <a href="../#privacy">privacy policy</a>.</p>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Ace and Apex</span>
+  <nav aria-label="Footer"><a href="../">Support</a><a href="../#privacy">Privacy</a><span>aceandapex@outlook.com</span></nav>
+</footer>
+
+</body>
+</html>
